@@ -1,0 +1,144 @@
+syntax = "v1"
+
+info (
+	author: "sijiashuai"
+	email:  "3519353550@qq.com"
+)
+
+type RegisterReq {
+	Username string `json:"username"`
+	Password string `json:"password"`
+}
+
+type LoginReq {
+	Username string `json:"username"`
+	Password string `json:"password"`
+}
+
+type SendSmsReq {
+	Mobile string `json:"mobile"`
+}
+
+type UpPasswordReq {
+	Mobile      string `json:"mobile"`
+	Code        string `json:"code"`
+	Password    string `json:"password"`
+	NewPassword string `json:"newPassword"`
+}
+
+type RealUserReq {
+	username string `json:"username"`
+	realName string `json:"realName"`
+	idCard   string `json:"idCard"`
+}
+
+type IsRealReq {
+	userId int64 `json:"userId"`
+}
+
+type LogoutReq {
+	userId int64 `json:"userId"`
+}
+
+type VideoUploadReq {}
+
+type UpdateUserMessageReq {
+	userId   int64  `json:"userId"`
+	username string `json:"username"`
+	mobile   string `json:"mobile"`
+	code     string `json:"code"`
+}
+
+type VideoListReq {
+	page     int64 `json:"page"`
+	size     int64 `json:"size"`
+	sortType int64 `json:"sortType"` //排序类型
+}
+
+type VideoSearchReq {
+	name         string `json:"name"` //视频名称
+	introduction string `json:"introduction"`
+}
+
+type VideoPreciseSearchReq {
+	videoId int64 `json:"videoId"` //视频ID
+}
+
+type VideoCollectionReq {
+	UserId  int64 `json:"userId"` //用户ID
+	videoId int64 `json:"videoId"` //视频ID
+}
+
+type VideoPublishReq {
+	Name         string `json:"name"` //视频名称
+	UserId       int64  `json:"userId"` //用户ID
+	Introduction string `json:"introduction"` //视频介绍
+	Url          string `json:"url"` //视频地址
+	Type         int64  `json:"type"` //视频类型
+}
+
+type PassVideoReq {
+	Status int64 `json:"status"` //审核状态
+}
+
+type Response {
+	code int64       `json:"code"`
+	msg  string      `json:"msg"`
+	data interface{} `json:"data"`
+}
+
+service api {
+	@handler Register // TODO: set handler name and delete this comment
+	post /register (RegisterReq) returns (Response)
+
+	@handler Login // TODO: set handler name and delete this comment
+	post /login (LoginReq) returns (Response)
+
+	@handler SendSms // TODO: set handler name and delete this comment
+	post /sendSms (SendSmsReq) returns (Response)
+
+	@handler RealUser // TODO: set handler name and delete this comment
+	post /realUser (RealUserReq) returns (Response)
+
+	@handler IsReal // TODO: set handler name and delete this comment
+	post /isReal (IsRealReq) returns (Response)
+
+	@handler Logout // TODO: set handler name and delete this comment
+	post /logout (LogoutReq) returns (Response)
+
+	@handler VideoList // TODO: set handler name and delete this comment
+	post /videoList (VideoListReq) returns (Response)
+
+	@handler VideoSearch // TODO: set handler name and delete this comment
+	post /videoSearch (VideoSearchReq) returns (Response)
+
+	@handler VideoPreciseSearch // TODO: set handler name and delete this comment
+	post /videoPreciseSearch (VideoPreciseSearchReq) returns (Response)
+
+	@handler PassVideo // TODO: set handler name and delete this comment
+	post /passVideo (PassVideoReq) returns (Response)
+}
+
+@server (
+	middleware: AuthType
+)
+service api {
+	@handler CreateUser // TODO: set handler name and delete this comment
+	post /users/create (Response)
+
+	@handler UpPassword // TODO: set handler name and delete this comment
+	post /upPassword (UpPasswordReq) returns (Response)
+
+	@handler VideoUpload // TODO: set handler name and delete this comment
+	post /videoUpload (VideoUploadReq) returns (Response)
+
+	@handler UpdateUserMessage // TODO: set handler name and delete this comment
+	post /updateUserMessage (UpdateUserMessageReq) returns (Response)
+
+	@handler VideoCollection // TODO: set handler name and delete this comment
+	post /videoCollection (VideoCollectionReq) returns (Response)
+
+	@handler VideoPublish // TODO: set handler name and delete this comment
+	post /videoPublish (VideoPublishReq) returns (Response)
+}
+

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build:*)",
+      "Bash(cat d:/GoWork/src/zgsi/ks/TXTV/user/inits/*.go)"
+    ]
+  }
+}

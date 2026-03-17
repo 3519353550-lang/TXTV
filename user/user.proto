@@ -1,0 +1,146 @@
+syntax = "proto3";
+
+package user;
+option go_package="./user";
+service User {
+  rpc Register(RegisterRequest) returns(RegisterResponse); // 注册
+  rpc Login(LoginRequest) returns(LoginResponse); // 登录
+  rpc SendSms(SendSmsRequest) returns(SendSmsResponse); // 发送短信验证码
+  rpc UpPassword(UpPasswordRequest) returns(UpPasswordResponse); // 更新密码
+  rpc RealUser(RealUserRequest) returns(RealUserResponse); // 实名认证
+  rpc IsReal(IsRealRequest) returns(IsRealResponse); // 查询是否实名认证
+  rpc UpdateUserMessage(UpdateUserMessageRequest) returns(UpdateUserMessageResponse); // 查询是否实名认证
+  rpc Logout(LogoutRequest) returns(LogoutResponse); // 退出登录
+  rpc VideoList(VideoListRequest) returns(VideoListResponse); // 视频列表
+  rpc VideoSearch(VideoSearchRequest) returns(VideoSearchResponse); // 视频搜索
+  rpc VideoPreciseSearch(VideoPreciseSearchRequest) returns(VideoPreciseSearchResponse); // 视频精准搜索
+  rpc VideoCollection(VideoCollectionRequest) returns(VideoCollectionResponse); // 视频收藏
+  rpc VideoPublish(VideoPublishRequest) returns(VideoPublishResponse); // 视频发布
+  rpc PassVideo(PassVideoRequest) returns(PassVideoResponse); // 视频审核展示
+}
+message PassVideoRequest {
+ int64 status = 1;
+}
+message PassVideoResponse {
+  repeated Video videos = 1;
+}
+message VideoPublishRequest {
+   string Name = 1;
+    int64 UserId = 2;
+    string Introduction = 3;
+    string Url = 4;
+    int64 Type = 5;
+    int64 status =7;
+}
+message VideoPublishResponse {
+  bool success = 1;
+}
+message VideoCollectionRequest {
+  int64 videoId = 1;
+  int64 userId = 2;
+}
+message VideoCollectionResponse {
+  bool success = 1;
+}
+message VideoPreciseSearchRequest {
+  int64 videoId = 1;
+}
+
+message VideoPreciseSearchResponse {
+  Video video = 1;
+}
+message VideoSearchRequest {
+  string name = 1; //视频名称
+  string introduction = 2; //简介
+}
+
+message VideoSearchResponse {
+  repeated Video videos = 1;
+}
+message VideoListRequest {
+ int64 page = 1;
+ int64 size = 2;
+int64 sortType = 3; //排序类型
+}
+
+message VideoListResponse {
+ repeated Video videos = 1;
+}
+message Video {
+  string Name = 1;
+  int64 UserId = 2;
+  string Url = 3;
+  int64 Status = 4;
+  int64 Id = 5;
+  string CreateTime = 6;
+  int64 CollectionNum =7;
+  int64 type = 8;
+}
+message LogoutRequest {
+  int64 userId = 1;
+}
+
+message LogoutResponse {
+  bool success = 1;
+}
+message UpdateUserMessageRequest {
+  int64 userId = 1;
+  string username = 2;
+  string mobile = 3;
+  string code = 4;
+}
+
+message UpdateUserMessageResponse {
+  bool success = 1;
+}
+message IsRealRequest {
+  int64 userId = 1;
+}
+
+message IsRealResponse {
+  bool success = 1;
+}
+message RealUserRequest {
+  string username = 1;
+  string realName = 2;
+  string idCard = 3;
+}
+
+message RealUserResponse {
+  bool success = 1;
+}
+message UpPasswordRequest {
+  string mobile = 1;
+  string code = 2;
+  string password = 3;
+  string newPassword = 4;
+}
+
+message UpPasswordResponse {
+  bool success = 1;
+}
+message SendSmsRequest {
+  string mobile = 1;
+}
+
+message SendSmsResponse {
+  bool success = 1;
+}
+message LoginRequest {
+  string Username = 1;
+  string Password = 2;
+}
+
+message LoginResponse {
+  int64 userId = 1;
+}
+
+message RegisterRequest {
+  string Username = 1;
+  string Password = 2;
+}
+
+message RegisterResponse {
+  int64 userId = 1;
+}
+
